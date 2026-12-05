@@ -1,4 +1,5 @@
 #include "anywhy_flake.dtsi"
+#include "anywhy_flake_status_led.dtsi"
 
 &kscan0 {
     compatible = "zmk,kscan-gpio-matrix";

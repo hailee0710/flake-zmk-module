@@ -1,0 +1,22 @@
+/*
+ * Status LED for a half (peripheral).
+ *
+ * LED wired: anode -> nice!nano pad 102 (P1.02), cathode -> GND.
+ * GPIO high sources current, so the LED is GPIO_ACTIVE_HIGH.
+ */
+
+/ {
+    status_leds {
+        compatible = "gpio-leds";
+
+        status_led: status_led {
+            gpios = <&gpio1 2 GPIO_ACTIVE_HIGH>;
+            label = "Status LED";
+        };
+    };
+
+    status_led_device: status_led_device {
+        compatible = "zmk,status-led";
+        led = <&status_led>;
+    };
+};
