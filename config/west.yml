@@ -6,8 +6,6 @@ manifest:
       url-base: https://github.com/badjeff
     - name: hailee0710
       url-base: https://github.com/hailee0710
-    - name: sekigon-gonnoc
-      url-base: https://github.com/sekigon-gonnoc
   projects:
     - name: zmk
       remote: zmkfirmware
@@ -20,7 +18,7 @@ manifest:
       remote: hailee0710
       revision: main
     - name: zmk-feature-status-led
-      remote: sekigon-gonnoc
-      revision: main
+      remote: hailee0710
+      revision: e48bb93e9932e493d56d4b048adfcc73d993edca
   self:
     path: config
