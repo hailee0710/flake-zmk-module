@@ -8,6 +8,10 @@
  * what the breathing effect ramps. PWM instances do not share resources with
  * SPIM0/SPIM1 on the nRF52840, so this does not conflict with either the
  * trackball (right half) or a display on the dongle.
+ *
+ * The period is 10 ms (100 Hz). A 20 ms / 50 Hz carrier sits below the
+ * flicker fusion threshold and the pulse visibly strobes; 100 Hz reads as
+ * smooth against the 2500 ms breathing ramp.
  */
 
 #include <zephyr/dt-bindings/pwm/pwm.h>
@@ -39,7 +43,7 @@
         compatible = "pwm-leds";
 
         status_led: status_led {
-            pwms = <&pwm0 0 PWM_MSEC(20) PWM_POLARITY_NORMAL>;
+            pwms = <&pwm0 0 PWM_MSEC(10) PWM_POLARITY_NORMAL>;
             label = "Status LED";
         };
     };
