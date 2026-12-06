@@ -19,6 +19,6 @@ manifest:
       revision: main
     - name: zmk-feature-status-led
       remote: hailee0710
-      revision: e48bb93e9932e493d56d4b048adfcc73d993edca
+      revision: 4ac38c1b2c4e1e8c4e3bef3f55c5565fa7340a65
   self:
     path: config

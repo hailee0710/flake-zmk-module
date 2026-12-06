@@ -2,15 +2,44 @@
  * Status LED for a half (peripheral).
  *
  * LED wired: anode -> nice!nano pad 102 (P1.02), cathode -> GND.
- * GPIO high sources current, so the LED is GPIO_ACTIVE_HIGH.
+ * PWM drives the pin high to source current, so polarity is normal.
+ *
+ * PWM (not gpio-leds) is used so the LED driver can set brightness, which is
+ * what the breathing effect ramps. PWM instances do not share resources with
+ * SPIM0/SPIM1 on the nRF52840, so this does not conflict with either the
+ * trackball (right half) or a display on the dongle.
  */
+
+#include <zephyr/dt-bindings/pwm/pwm.h>
+
+&pwm0 {
+    status = "okay";
+    pinctrl-0 = <&pwm0_default>;
+    pinctrl-1 = <&pwm0_sleep>;
+    pinctrl-names = "default", "sleep";
+};
+
+&pinctrl {
+    pwm0_default: pwm0_default {
+        group1 {
+            psels = <NRF_PSEL(PWM_OUT0, 1, 2)>;
+        };
+    };
+
+    pwm0_sleep: pwm0_sleep {
+        group1 {
+            psels = <NRF_PSEL(PWM_OUT0, 1, 2)>;
+            low-power-enable;
+        };
+    };
+};
 
 / {
     status_leds {
-        compatible = "gpio-leds";
+        compatible = "pwm-leds";
 
         status_led: status_led {
-            gpios = <&gpio1 2 GPIO_ACTIVE_HIGH>;
+            pwms = <&pwm0 0 PWM_MSEC(20) PWM_POLARITY_NORMAL>;
             label = "Status LED";
         };
     };
