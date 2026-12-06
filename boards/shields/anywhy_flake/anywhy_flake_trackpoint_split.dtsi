@@ -1,0 +1,24 @@
+/*
+ * Split-input bridge for a PS/2 trackpoint.
+ *
+ * The peripheral publishes the trackpoint over the split link; the central
+ * (dongle) side consumes it via &trackpoint_listener, so all HID reporting
+ * happens on the dongle exactly as it does for the trackball.
+ */
+/ {
+    split_inputs {
+        #address-cells = <1>;
+        #size-cells = <0>;
+
+        trackpoint_split: trackpoint_split@0 {
+            compatible = "zmk,input-split";
+            reg = <0>;
+        };
+    };
+
+    trackpoint_listener: trackpoint_listener {
+        compatible = "zmk,input-listener";
+        status = "disabled"; // enabled on central
+        device = <&trackpoint_split>;
+    };
+};

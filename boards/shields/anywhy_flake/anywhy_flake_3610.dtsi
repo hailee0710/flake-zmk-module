@@ -13,20 +13,57 @@
 #define INPUT_REL_HWHEEL 0x06           /**< Relative horizontal wheel coordinate */
 #define INPUT_REL_MISC 0x09             /**< Relative misc coordinate */
 
+/*
+ * PMW3610 trackball on SPI0.
+ *
+ * The wiring differs between board revisions, so this file takes the pins
+ * from the including overlay rather than hardcoding one revision:
+ *
+ *   FLAKE_3610_SPIM_SCK    NRF_PSEL(SPIM_SCK,  port, pin)
+ *   FLAKE_3610_SPIM_MOSI   NRF_PSEL(SPIM_MOSI, port, pin)
+ *   FLAKE_3610_SPIM_MISO   NRF_PSEL(SPIM_MISO, port, pin)
+ *   FLAKE_3610_CS_GPIO     <&gpioX pin GPIO_ACTIVE_LOW>
+ *   FLAKE_3610_IRQ_GPIO    <&gpioX pin (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
+ *
+ * If the including overlay defines nothing, these fall back to the v3
+ * (current board) wiring so a right-half overlay can never silently build
+ * with the wrong pins.
+ */
+
+#ifndef FLAKE_3610_SPIM_SCK
+#define FLAKE_3610_SPIM_SCK <NRF_PSEL(SPIM_SCK, 1, 0)>
+#endif
+
+#ifndef FLAKE_3610_SPIM_MOSI
+#define FLAKE_3610_SPIM_MOSI <NRF_PSEL(SPIM_MOSI, 0, 24)>
+#endif
+
+#ifndef FLAKE_3610_SPIM_MISO
+#define FLAKE_3610_SPIM_MISO <NRF_PSEL(SPIM_MISO, 0, 24)>
+#endif
+
+#ifndef FLAKE_3610_CS_GPIO
+#define FLAKE_3610_CS_GPIO <&gpio0 22 GPIO_ACTIVE_LOW>
+#endif
+
+#ifndef FLAKE_3610_IRQ_GPIO
+#define FLAKE_3610_IRQ_GPIO <&gpio0 11 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
+#endif
+
 &pinctrl {
     spi0_default: spi0_default {
         group1 {
-            psels = <NRF_PSEL(SPIM_SCK, 1, 0)>,
-                <NRF_PSEL(SPIM_MOSI, 0, 24)>,
-                <NRF_PSEL(SPIM_MISO, 0, 24)>;
+            psels = FLAKE_3610_SPIM_SCK,
+                FLAKE_3610_SPIM_MOSI,
+                FLAKE_3610_SPIM_MISO;
         };
     };
 
     spi0_sleep: spi0_sleep {
         group1 {
-            psels = <NRF_PSEL(SPIM_SCK, 1, 0)>,
-                <NRF_PSEL(SPIM_MOSI, 0, 24)>,
-                <NRF_PSEL(SPIM_MISO, 0, 24)>;
+            psels = FLAKE_3610_SPIM_SCK,
+                FLAKE_3610_SPIM_MOSI,
+                FLAKE_3610_SPIM_MISO;
             low-power-enable;
         };
     };
@@ -38,14 +75,14 @@
     pinctrl-0 = <&spi0_default>;
     pinctrl-1 = <&spi0_sleep>;
     pinctrl-names = "default", "sleep";
-    cs-gpios = <&gpio0 22 GPIO_ACTIVE_LOW>;
+    cs-gpios = FLAKE_3610_CS_GPIO;
 
     trackball: trackball@0 {
         status = "disabled";
         compatible = "pixart,pmw3610-alt";
         reg = <0>;
         spi-max-frequency = <2000000>;
-        irq-gpios = <&gpio0 11 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+        irq-gpios = FLAKE_3610_IRQ_GPIO;
         cpi = <2600>;
         evt-type = <INPUT_EV_REL>;
         x-input-code = <INPUT_REL_X>;

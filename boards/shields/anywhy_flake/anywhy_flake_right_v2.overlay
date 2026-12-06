@@ -1,0 +1,62 @@
+/*
+ * Flake right half — v2 (previous board revision).
+ *
+ * Same physical matrix as v3 but wired to different pins, and the PMW3610
+ * trackball sits on SPI0: SCK P0.02, MOSI/MISO P1.15, CS P0.29, IRQ P0.31.
+ * Keep in sync with the matching .conf for this shield.
+ */
+#include "anywhy_flake.dtsi"
+
+#define FLAKE_3610_SPIM_SCK  <NRF_PSEL(SPIM_SCK, 0, 2)>
+#define FLAKE_3610_SPIM_MOSI <NRF_PSEL(SPIM_MOSI, 1, 15)>
+#define FLAKE_3610_SPIM_MISO <NRF_PSEL(SPIM_MISO, 1, 15)>
+#define FLAKE_3610_CS_GPIO   <&gpio0 29 GPIO_ACTIVE_LOW>
+#define FLAKE_3610_IRQ_GPIO  <&gpio0 31 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
+
+#include "anywhy_flake_3610.dtsi"
+#include "anywhy_flake_status_led.dtsi"
+#include "anywhy_flake_split_input.dtsi"
+
+&large_transform {
+    col-offset = <6>;
+};
+
+&kscan0 {
+    compatible = "zmk,kscan-gpio-matrix";
+    wakeup-source;
+
+    col-gpios
+        = <&gpio0 6 GPIO_ACTIVE_HIGH>
+        , <&gpio0 8 GPIO_ACTIVE_HIGH>
+        , <&gpio0 17 GPIO_ACTIVE_HIGH>
+        , <&gpio0 20 GPIO_ACTIVE_HIGH>
+        , <&gpio0 22 GPIO_ACTIVE_HIGH>
+        , <&gpio0 24 GPIO_ACTIVE_HIGH>
+        ;
+
+    row-gpios
+        = <&gpio0 9 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+        , <&gpio1 6 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+        , <&gpio1 4  (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+        , <&gpio0 11  (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+        , <&gpio1 0  (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+        ;
+};
+
+&large_layout {
+    kscan = <&kscan0>;
+};
+
+&spi0 {
+    status = "okay";
+};
+
+&trackball {
+    status = "okay";
+};
+
+/* Enable the trackball listener on the peripheral with the sensor */
+&trackball_split {
+  device = <&trackball>;
+  status = "okay";
+};

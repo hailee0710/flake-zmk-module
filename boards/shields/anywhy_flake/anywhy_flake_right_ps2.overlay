@@ -1,0 +1,41 @@
+/*
+ * Flake right half — v1 (PS/2 trackpoint boards).
+ *
+ * Matrix pins match v2, but two row pins were moved off P0.11 / P1.00 to free
+ * them for the PS/2 trackpoint: SCL P0.11, SDA P1.00, RST P1.15.
+ * Keep in sync with the matching .conf for this shield.
+ */
+#include "anywhy_flake.dtsi"
+#include "anywhy_flake_status_led.dtsi"
+#include "anywhy_flake_trackpoint_split.dtsi"
+#include "anywhy_flake_ps2.dtsi"
+
+&large_transform {
+    col-offset = <6>;
+};
+
+&kscan0 {
+    compatible = "zmk,kscan-gpio-matrix";
+    wakeup-source;
+
+    col-gpios
+        = <&gpio0 6 GPIO_ACTIVE_HIGH>
+        , <&gpio0 8 GPIO_ACTIVE_HIGH>
+        , <&gpio0 17 GPIO_ACTIVE_HIGH>
+        , <&gpio0 20 GPIO_ACTIVE_HIGH>
+        , <&gpio0 22 GPIO_ACTIVE_HIGH>
+        , <&gpio0 24 GPIO_ACTIVE_HIGH>
+        ;
+
+    row-gpios
+        = <&gpio0 9 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+        , <&gpio1 6 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+        , <&gpio1 4  (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+        , <&gpio0 31  (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+        , <&gpio0 2  (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+        ;
+};
+
+&large_layout {
+    kscan = <&kscan0>;
+};

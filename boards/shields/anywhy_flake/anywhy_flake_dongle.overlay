@@ -1,28 +1,39 @@
 #include "anywhy_flake.dtsi"
 #include "anywhy_flake_split_input.dtsi"
+#include "anywhy_flake_trackpoint_split.dtsi"
 
+/*
+ * The dongle is the split central and does not care which pointing device the
+ * right peripheral carries: it enables the listener for each and whichever
+ * one the peripheral publishes is the one that produces events. A listener
+ * whose split device never receives anything is inert.
+ */
 &trackball_split {
   status = "okay";
 };
 
-/* enable the listener on central */
 &trackball_listener {
+  status = "okay";
+};
+
+&trackpoint_split {
+  status = "okay";
+};
+
+&trackpoint_listener {
   status = "okay";
 };
 
 / {
     chosen {
         zmk,kscan = &mock_kscan;
-        /* The st7789p3 node itself — pinctrl, &spi0, and the display's
-         * timing/pin properties — is owned by pacman_adapter.overlay,
-         * which this dongle always builds alongside (see build.yaml).
-         * It used to be duplicated here too, byte-for-byte; two sources
-         * of truth for the same SPI pins meant every polarity/offset fix
-         * had to land twice. zephyr,display (not the non-standard
-         * zmk,display) is what ZMK's display subsystem actually reads. */
-        zephyr,display = &st7789p3;
+        /* The display node — pinctrl, &spi0 and the panel's timing/pin
+         * properties — is owned by whichever adapter shield the build
+         * selects (pacman_adapter, dongle_screen, snake_adapter, ...), and
+         * that shield sets zephyr,display itself. This overlay must not set
+         * it: doing so hardcoded the dongle to one panel and is why every
+         * display used to need its own branch. */
         zmk,physical-layout = &large_layout;
-        zmk,input-device    = &trackball_split;
     };
 
     mock_kscan: kscan_1 {

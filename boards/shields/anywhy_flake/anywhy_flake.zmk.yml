@@ -11,4 +11,7 @@ features:
   - pointer
 siblings:
   - anywhy_flake_left
-  - anywhy_flake_right
+  - anywhy_flake_right_v3
+  - anywhy_flake_right_v2
+  - anywhy_flake_right_ps2
+  - anywhy_flake_dongle

@@ -4,5 +4,14 @@ config SHIELD_ANYWHY_FLAKE_DONGLE
 config SHIELD_ANYWHY_FLAKE_LEFT
 	def_bool $(shields_list_contains,anywhy_flake_left)
 
-config SHIELD_ANYWHY_FLAKE_RIGHT
-	def_bool $(shields_list_contains,anywhy_flake_right)
+# Right half, v3 (current board): PMW3610 trackball.
+config SHIELD_ANYWHY_FLAKE_RIGHT_V3
+	def_bool $(shields_list_contains,anywhy_flake_right_v3)
+
+# Right half, v2: PMW3610 trackball on different pins.
+config SHIELD_ANYWHY_FLAKE_RIGHT_V2
+	def_bool $(shields_list_contains,anywhy_flake_right_v2)
+
+# Right half, v1: PS/2 trackpoint.
+config SHIELD_ANYWHY_FLAKE_RIGHT_PS2
+	def_bool $(shields_list_contains,anywhy_flake_right_ps2)

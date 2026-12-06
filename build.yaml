@@ -1,36 +1,66 @@
-# This file generates the GitHub Actions matrix.
-# For simple board + shield combinations, add them to the top level board and
-# shield arrays, for more control, add individual board + shield combinations
-# to the `include` property. You can also use the `cmake-args` property to
-# pass flags to the build command and `artifact-name` to assign a name to
-# distinguish build outputs from each other:
+# GitHub Actions build matrix for every Flake firmware variant.
 #
-# board: [ "nice_nano_v2" ]
-# shield: [ "corne_left", "corne_right" ]
-# include:
-#   - board: bdn9_rev2
-#   - board: nice_nano_v2
-#     shield: reviung41
-#   - board: nice_nano_v2
-#     shield: corne_left
-#     cmake-args: -DCONFIG_ZMK_USB_LOGGING=y
-#     artifact-name: corne_left_with_logging
-#
+# All targets share one branch. Hardware differences live in shields:
+#   anywhy_flake_left         peripherals, no pointing device
+#   anywhy_flake_right_v3     right half, PMW3610 trackball (current board)
+#   anywhy_flake_right_v2     right half, PMW3610 trackball (previous board)
+#   anywhy_flake_right_ps2    right half, PS/2 trackpoint
+#   anywhy_flake_dongle       split central; pair with exactly one display
+#                             adapter shield, which owns the display node
 ---
 include:
+  - board: nice_nano_v2
+    shield: anywhy_flake_left
+    artifact-name: flake_left
+
+  - board: nice_nano_v2
+    shield: anywhy_flake_right_v3
+    artifact-name: flake_right_v3
+
+  - board: nice_nano_v2
+    shield: anywhy_flake_right_v2
+    artifact-name: flake_right_v2
+
+  - board: nice_nano_v2
+    shield: anywhy_flake_right_ps2
+    artifact-name: flake_right_ps2
+
+  # Dongle + pacman ST7789P3 game screen (the current build).
   - board: nice_nano_v2
     shield: anywhy_flake_dongle pacman_adapter
     snippet: studio-rpc-usb-uart
     artifact-name: flake_dongle
+
+  # Same, with USB logging instead of Studio (mutually exclusive CDC-ACM users).
   - board: nice_nano_v2
     shield: anywhy_flake_dongle pacman_adapter
-    snippet: studio-rpc-usb-uart zmk-usb-logging
+    snippet: zmk-usb-logging
     artifact-name: flake_dongle_logging
+
+  # Dongle + animated eyes on the same ST7789P3 panel.
   - board: nice_nano_v2
-    shield: anywhy_flake_left
-    artifact-name: flake_left
+    shield: anywhy_flake_dongle dongle_screen
+    snippet: studio-rpc-usb-uart
+    artifact-name: flake_dongle_eyes
+
+  # Dongle + englmaxi status screen on a 128x32 SSD1306 OLED.
+  # dongle_display is the widget layer; oled_adapter supplies the panel node
+  # and sets zephyr,display. Both come from modules, so no shield is vendored
+  # into this repo the way the old main branch had to.
   - board: nice_nano_v2
-    shield: anywhy_flake_right
-    artifact-name: flake_right
+    shield: anywhy_flake_dongle dongle_display oled_adapter_pro_micro_128x32
+    snippet: studio-rpc-usb-uart
+    artifact-name: flake_dongle_oled
+
+  # Dongle + snake game with buzzer.
+  # snake_adapter allocates its widgets with k_malloc and needs a heap; the
+  # other dongle displays do not, and pacman already sits at ~78% RAM, so the
+  # pool is scoped to this build rather than set globally or on the dongle.
+  - board: nice_nano_v2
+    shield: anywhy_flake_dongle snake_adapter
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_HEAP_MEM_POOL_SIZE=65536
+    artifact-name: flake_dongle_snake
+
   - board: nice_nano_v2
     shield: settings_reset
