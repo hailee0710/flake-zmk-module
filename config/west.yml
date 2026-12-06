@@ -30,14 +30,12 @@ manifest:
       remote: hailee0710
       revision: main
     # Dongle display: animated eyes (v0.3 + LVGL8 framebuffer port).
-    # Pinned to the commit that drops this module's duplicate
-    # sitronix,st7789p3 binding in favour of zmk-pacman-module's — two modules
-    # shipping that compatible breaks devicetree generation for the whole
-    # workspace. Switch back to the v0.3-lvgl8-framebuffer-port branch tip once
-    # the fix is merged there.
+    # Ships only its own driver and borrows the sitronix,st7789p3 binding from
+    # zmk-pacman-module: two modules providing that compatible breaks
+    # devicetree generation for the whole workspace.
     - name: zmk-dongle-eyes
       remote: hailee0710
-      revision: 35860b8
+      revision: v0.3-lvgl8-framebuffer-port
     # Dongle display: englmaxi status screen + OLED adapter shields
     - name: zmk-dongle-display
       remote: englmaxi
