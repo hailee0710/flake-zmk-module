@@ -1,0 +1,16 @@
+/*
+ * Keymap for the PS/2 right half (anywhy_flake_right_ps2).
+ *
+ * ZMK preprocesses each devicetree overlay as its own translation unit, so a
+ * `#define` in a shield overlay is not visible from the keymap and cannot be
+ * tested with #ifdef there. This per-shield keymap exists so the macro is
+ * defined in the same translation unit as the keymap body: ZMK picks
+ * `anywhy_flake_right_ps2.keymap` ahead of `anywhy_flake.keymap` for this
+ * shield, and all other shields keep using the shared body unchanged.
+ *
+ * MOUSE_PS2_DT_PRESENT also drives the guarded trackpoint-tuning bindings in
+ * anywhy_flake.keymap (U_MSS_* on the fn layer).
+ */
+#define MOUSE_PS2_DT_PRESENT
+
+#include "anywhy_flake.keymap"
