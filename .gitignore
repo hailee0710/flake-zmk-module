@@ -1,0 +1,25 @@
+# West workspace internals
+/.west/
+
+# West project checkouts fetched by `west update`
+/zmk/
+/zmk-pmw3610-driver/
+/zmk-pacman-module/
+/zmk-dongle-eyes/
+/zmk-dongle-display/
+/zmk-oled-adapter/
+/snake-module/
+/zmk-feature-status-led/
+/kb_zmk_ps2_mouse_trackpoint_driver/
+/modules/
+/zephyr-sdk*/
+
+# Build output
+/build*/
+/firmware/
+*.uf2
+*.bin
+*.hex
+
+# Command Code session data
+/.commandcode/
