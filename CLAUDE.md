@@ -87,6 +87,14 @@ Connects right-peripheral trackball to dongle listener:
 
 `keymap.svg` at repo root is a visual reference for the physical layout. Regenerate when key positions change (check for `keymap-drawer` config).
 
+## Known issues
+
+- **Dongle hard freeze** (whole HID dead, needs replug): see
+  [docs/dongle-freeze.md](docs/dongle-freeze.md). ZMK v0.3/Zephyr 3.5 missing
+  `radio_tmr_status_reset()` in `radio_disable()`, fatal `LL_ASSERT_OVERHEAD`
+  halts instead of rebooting. Mitigation is in `anywhy_flake_dongle.conf`;
+  root fix still open.
+
 ## Delegation
 
 For ZMK-specific work (Devicetree overlays, DTSI, Kconfig, keymap, behaviors, display widgets, west manifest, build failures), delegate to the `zmk-dev` agent. It has detailed documentation at `.claude/agents/zmk-dev.md` covering ZMK APIs, module architecture, debugging Devicetree issues, and build troubleshooting patterns.
